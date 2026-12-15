@@ -1,0 +1,9 @@
+(Laporan pengguna 2026-11-15 11:22 — Infinix X6815D, Android 13, arm64-v8a, APK Debug Spike s1, model H1)
+lib dimuat=true galat=null
+engine tersedia=1
+whisper.cpp 1.9.5-dev
+ABI arm64-v8a
+cek header: OK
+MUAT GAGAL: KODE_513919664 (421 ms)
+sebelum muat: PSS=130518kB nativePSS=14818kB
+sesudah muat: PSS=231498kB nativePSS=115922kB

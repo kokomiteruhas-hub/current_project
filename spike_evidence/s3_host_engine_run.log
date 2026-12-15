@@ -1,0 +1,47 @@
+engine_available=1
+info=whisper.cpp 1.9.5-dev | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | REPACK = 1 | 
+ok   lw::check_header((std::string(dir) + "/tidak_ada.bin").c_str(), &m) == lw::FILE_MISSING
+ok   lw::check_header(good.c_str(), &m) == lw::OK && m == 0x67676d6c
+ok   lw::check_header(bad.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(shortf.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(nullptr, &m) == lw::BAD_ARG
+ok   lw::init((std::string(dir) + "/tidak_ada.bin").c_str(), &err) == nullptr && err == lw::FILE_MISSING
+ok   lw::init(bad.c_str(), &err) == nullptr && err == lw::BAD_MAGIC
+ok   lw::init(good.c_str(), &err) == nullptr && err == lw::INIT_FAILED
+ok   lw::init(good.c_str(), &err) == nullptr && lw::last_error() == lw::INIT_FAILED && lw::last_log().find("no tensors loaded") != std::string::npos
+ENGINE: tidak ada model asli -> inferensi benar-benar TIDAK diuji di host
+vocab-only init -> ctx err=0
+ok   lw::transcribe(c, pcm.data(), (int)pcm.size(), "xx-bukan-bahasa", 2) == lw::BAD_ARG
+ok   lw::last_log().find("bahasa tidak dikenal") != std::string::npos
+ok   lw::run_stats(c).find("running=0") != std::string::npos
+transcribe(ja) vocab-only rc=0
+ok   rc == lw::TRANSCRIBE_FAILED || rc == lw::OK
+ok   lg.find("whisper_full MULAI") != std::string::npos && lg.find("bahasa=ja") != std::string::npos && lg.find("threads=2") != std::string::npos
+ok   lg.find("whisper_full SELESAI") != std::string::npos
+---- log ----
+[localify] whisper_full MULAI: sampel=32000 (2.00s) bahasa=ja threads=2 temp_inc=0.2 rss=81MB
+[localify] progress=0% t=7ms cpu=10ms rss=84MB
+[localify] encoder jendela #1 mulai t=7ms
+[localify] progress=100% t=1918ms cpu=3665ms rss=159MB
+[localify] whisper_full SELESAI rc=0 batal=0 wall=1918ms cpu=3665ms (1.91 core-eq) jendela=1 langkah-decode=6 segmen=0 bahasa-terpakai=ja rss=159MB
+
+whisper_print_timings:     load time =    29.20 ms
+whisper_print_timings:     fallbacks =   5 p /   0 h
+whisper_print_timings:      mel time =     6.20 ms
+whisper_print_timings:   sample time =     4.59 ms /     1 runs (     4.59 ms per run)
+whisper_print_timings:   encode time =  1742.84 ms /     1 runs (  1742.84 ms per run)
+whisper_print_timings:   decode time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:   batchd time =   103.22 ms /    18 runs (     5.73 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =  1918.46 ms
+
+---- stats: running=0 elapsed=0ms cpu=0ms (0.00 core-eq) prog=100% jendela=1 langkah-decode=6 segmen=0 audio-sampai=0ms sejak-callback=0ms rss=159MB
+ok   lw::run_stats(c).find("running=0") != std::string::npos
+stats saat berjalan: running=1 elapsed=800ms cpu=1522ms (1.90 core-eq) prog=0% jendela=1 langkah-decode=0 segmen=0 audio-sampai=0ms sejak-callback=564ms rss=180MB
+ok   mid.find("running=1") != std::string::npos
+ok   lw::transcribe(c, longp.data(), 16000, "ja", 2) == lw::BUSY
+latensi batal=1161ms, total=1961ms, rc=-5
+ok   rc2.load() == lw::CANCELLED
+ok   lw::run_stats(c).find("running=0") != std::string::npos
+ok   lw::transcribe(c, pcm.data(), (int)pcm.size(), "en", 2) == lw::OK
+HASIL: LULUS

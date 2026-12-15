@@ -1,0 +1,7 @@
+33c782b0b05276ee11af99302facc283f139a5dc411a7143cb5dc16040bbfd10  app/src/debug/java/com/localify/app/spike/SpikeActivity.kt
+3c3e55b867cfe25188429fae7327776f92023743a6d787c84cea107384701d09  app/src/main/java/com/localify/app/spike/WhisperNative.kt
+875d48921e373cf0ab93edf7f9e030d9e277d5e6c2fe82d7c61442d14cb14a96  app/src/main/cpp/localify_whisper_core.cpp
+73e433c0572407d8234794ab86f397175a7357b6023810ba90a636ec8cb8320b  app/src/main/cpp/localify_whisper_core.h
+5fa73db35a249487c01fdf62b6e76d7064f1c28134321e41b6b1b264d85998fe  app/src/main/cpp/localify_whisper_jni.cpp
+be2da77233e79f7a8a5ae46470c39c0124665b9e5851da8be13e01a8adea00f4  app/src/main/cpp/CMakeLists.txt
+a056278b04137f448e708edf10234acbd31b9d953d1beadaf10fbac72b1bc37d  app/build.gradle.kts

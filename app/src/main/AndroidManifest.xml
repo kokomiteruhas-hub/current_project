@@ -1,0 +1,109 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Sengaja TANPA permission INTERNET: Localify sepenuhnya offline (hanya file lokal). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Hanya untuk fitur opsional "Putar otomatis saat Bluetooth tersambung" (diminta saat diaktifkan). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 8-11: broadcast ACL_CONNECTED/ACL_DISCONNECTED dan BluetoothDevice.getBluetoothClass()
+         membutuhkan izin BLUETOOTH lama (izin normal, otomatis diberikan). Tidak dipakai di Android 12+. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <!-- Hanya untuk fitur opsional "Temukan media otomatis" (MediaStore, audio); diminta saat saklar dinyalakan.
+         Android 13+: READ_MEDIA_AUDIO. Android 12 ke bawah: READ_EXTERNAL_STORAGE. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Hanya untuk fitur opsional "Temukan video otomatis" (MediaStore, video). READ_MEDIA_VISUAL_USER_SELECTED: Android 14+,
+         akses sebagian (pengguna memilih sebagian video); UI mendeteksi dan menjelaskannya. Diminta saat saklar dinyalakan. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <!-- Hanya untuk Community Post di Media Feed (foto dari folder yang diizinkan, dibaca lewat MediaStore; tidak pernah diunggah). Dapat dinonaktifkan di pengaturan Media Feed. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Hanya untuk pemilih berkas dalam aplikasi (Android 11+): menjelajah seluruh penyimpanan internal dan kartu SD termasuk Download, membaca berkas yang dipilih pengguna dan, atas permintaan pengguna 2026-11-19, mengganti nama berkas lagu dan video
+         berkas yang dipilih pengguna (subtitle, lirik, model AI, kamus). Opsional: diminta lewat layar izin sistem hanya saat pemilih dipakai;
+         bila ditolak, pemilih memakai folder yang diberi akses (SAF) dan Pemilih sistem. Disetujui pemilik proyek 2026-11-17. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+
+    <application
+        android:name=".LocalifyApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Localify"
+        android:theme="@style/Theme.Localify"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".playback.MusicService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Menerima tombol media (headset/Bluetooth/widget) dan memulihkan pemutaran saat service mati. -->
+        <receiver
+            android:name="androidx.media3.session.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- exported=true WAJIB: ACL_CONNECTED dikirim oleh proses Bluetooth (UID berbeda, bukan sistem/aplikasi
+             ini), sehingga receiver non-exported tidak pernah menerimanya. Event palsu dari aplikasi lain hanya
+             dapat memicu Play antrean tersimpan bila setelan aktif + perangkat audio + rute Bluetooth benar-benar ada. -->
+        <receiver
+            android:name=".playback.BluetoothAutoPlayReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".widget.LocalifyWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/localify_widget_info" />
+        </receiver>
+        <!-- Widget "Localify Shortcuts": grid folder/playlist (menggantikan pembuatan Pinned Shortcut individual; shortcut lama tetap dapat dibuka). -->
+        <receiver
+            android:name=".widget.shortcuts.ShortcutsWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/localify_shortcuts_widget_info" />
+        </receiver>
+        <service
+            android:name=".widget.shortcuts.ShortcutsWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <!-- Layanan latar milik WorkManager untuk pembuatan lirik AI (notifikasi progres + tombol Batal). -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />    </application>
+</manifest>

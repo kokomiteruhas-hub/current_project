@@ -1,0 +1,13 @@
+engine_available=1
+info=whisper.cpp 1.9.5-dev | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | REPACK = 1 | 
+ok   lw::check_header((std::string(dir) + "/tidak_ada.bin").c_str(), &m) == lw::FILE_MISSING
+ok   lw::check_header(good.c_str(), &m) == lw::OK && m == 0x67676d6c
+ok   lw::check_header(bad.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(shortf.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(nullptr, &m) == lw::BAD_ARG
+ok   lw::init((std::string(dir) + "/tidak_ada.bin").c_str(), &err) == nullptr && err == lw::FILE_MISSING
+ok   lw::init(bad.c_str(), &err) == nullptr && err == lw::BAD_MAGIC
+ok   lw::init(good.c_str(), &err) == nullptr && err == lw::INIT_FAILED
+ok   lw::init(good.c_str(), &err) == nullptr && lw::last_error() == lw::INIT_FAILED && lw::last_log().find("no tensors loaded") != std::string::npos
+ENGINE: tidak ada model asli -> transkripsi TIDAK diuji di host
+HASIL: LULUS

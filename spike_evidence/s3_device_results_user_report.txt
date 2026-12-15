@@ -1,0 +1,6 @@
+Hasil uji perangkat DILAPORKAN PENGGUNA (X6815D, Android 13, arm64-v8a, model H1 = ggml-base-q5_1). Dicatat apa adanya (2026-11-15).
+Bukan log mentah; berkas spike_log.txt/logcat asli ada di perangkat pengguna dan tidak diterima di sandbox.
+1. Jepang, H1, 7 thread : PASS inferensi, 1.319 detik, RSS 572 MB, 43 segmen
+2. Jepang, H1, 4 thread : PASS inferensi, 1.797 detik, RSS 503 MB, 43 segmen
+3. Korea,  H1, 7 thread : PASS inferensi, 1.844 detik, RSS 575 MB, 90 segmen
+Tidak dilaporkan: durasi audio Korea, isi teks, VmHWM/PSS, SHA-256 model, jumlah ulangan, hasil 16 KB/ABI, mode pesawat.

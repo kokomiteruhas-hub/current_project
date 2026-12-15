@@ -1,0 +1,11 @@
+<resources>
+    <string name="shortcuts_widget_description">Folder dan playlist Localify dalam satu grid</string>
+    <string name="widget_description">Kontrol pemutar Localify di layar utama</string>
+    <string name="widget_idle_title">Localify</string>
+    <string name="widget_idle_subtitle">Ketuk untuk membuka</string>
+    <string name="widget_unknown_artist">Artis tidak diketahui</string>
+    <string name="widget_prev">Sebelumnya</string>
+    <string name="widget_play_pause">Putar atau jeda</string>
+    <string name="widget_next">Berikutnya</string>
+    <string name="notification_channel_name">Pemutaran musik</string>
+</resources>

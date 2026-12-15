@@ -1,0 +1,10 @@
+engine_available=0
+info=STUB (engine whisper.cpp tidak dikompilasi pada ABI ini)
+ok   lw::check_header((std::string(dir) + "/tidak_ada.bin").c_str(), &m) == lw::FILE_MISSING
+ok   lw::check_header(good.c_str(), &m) == lw::OK && m == 0x67676d6c
+ok   lw::check_header(bad.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(shortf.c_str(), &m) == lw::BAD_MAGIC
+ok   lw::check_header(nullptr, &m) == lw::BAD_ARG
+ok   lw::init(good.c_str(), &err) == nullptr && err == lw::UNSUPPORTED
+ok   lw::transcribe(nullptr, nullptr, 0, "id", 1) == lw::UNSUPPORTED
+HASIL: LULUS

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spike 8.0: hanya build DEBUG. Tidak ada izin baru (tanpa INTERNET). Tidak memengaruhi manifest utama/rilis. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="com.localify.app.spike.SpikeActivity"
+            android:exported="true"
+            android:label="Localify Spike 8.0"
+            android:theme="@android:style/Theme.DeviceDefault.Light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

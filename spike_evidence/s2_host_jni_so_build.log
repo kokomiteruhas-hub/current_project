@@ -1,0 +1,36 @@
+[1/36] Building CXX object CMakeFiles/localify_whisper.dir/localify_whisper_jni.cpp.o
+[2/36] Building CXX object CMakeFiles/localify_whisper.dir/localify_whisper_core.cpp.o
+[3/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[4/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[5/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[6/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[7/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[8/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[9/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[10/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[11/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[12/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[13/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[14/36] Linking CXX static library whisper_build/ggml/src/libggml-base.a
+[15/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[16/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[17/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[18/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[19/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[20/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[21/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[22/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[23/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[24/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[25/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[26/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[27/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[28/36] Building C object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[29/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+[30/36] Building CXX object whisper_build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[31/36] Linking CXX static library whisper_build/ggml/src/libggml-cpu.a
+[32/36] Linking CXX static library whisper_build/ggml/src/libggml.a
+[33/36] Building CXX object whisper_build/src/CMakeFiles/whisper.dir/aneforge/whisper-aneforge.cpp.o
+[34/36] Building CXX object whisper_build/src/CMakeFiles/whisper.dir/whisper.cpp.o
+[35/36] Linking CXX static library whisper_build/src/libwhisper.a
+[36/36] Linking CXX shared library liblocalify_whisper.so
